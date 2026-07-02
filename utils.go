@@ -12,7 +12,7 @@ var validProducts = map[string]struct{}{
 	"D": {},
 }
 
-func ScanCart(cart []string) (string, error) {
+func ValidateCart(cart []string) (string, error) {
 
 	if len(cart) == 0 {
 		fmt.Println("No arguments provided")

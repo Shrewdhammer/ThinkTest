@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func Test_ScanCart(t *testing.T) {
+func Test_ValidateCart(t *testing.T) {
 	tests := []struct {
 		name string
 		cart []string
@@ -39,7 +39,7 @@ func Test_ScanCart(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gotString, err := ScanCart(tt.cart)
+			gotString, err := ValidateCart(tt.cart)
 
 			if (err != nil) != (tt.err != nil) {
 				t.Errorf("Got error = %v, want %v", err, tt.err)
