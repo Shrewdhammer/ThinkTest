@@ -49,3 +49,50 @@ func TestCart_ScanItem(t *testing.T) {
 		})
 	}
 }
+
+func TestCart_ScanItems(t *testing.T) {
+
+	tests := []struct {
+		name       string
+		items      map[string]int
+		cartString string
+		want       map[string]int
+	}{
+		{
+			name:       "A1",
+			items:      map[string]int{},
+			cartString: "A",
+			want:       map[string]int{"A": 1},
+		},
+		{
+			name:       "A2B1",
+			items:      map[string]int{},
+			cartString: "ABA",
+			want:       map[string]int{"A": 2, "B": 1},
+		},
+		{
+			name:       "A2C3D1",
+			items:      map[string]int{},
+			cartString: "AACDCC",
+			want:       map[string]int{"A": 2, "C": 3, "D": 1},
+		},
+		{
+			name:       "A2C3D1 Out of order",
+			items:      map[string]int{},
+			cartString: "ADCACC",
+			want:       map[string]int{"A": 2, "C": 3, "D": 1},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c := &Cart{
+				Items: tt.items,
+			}
+			c.ScanItems(tt.cartString)
+
+			if !reflect.DeepEqual(c.Items, tt.want) {
+				t.Errorf("ScanItems() got = %v, want %v", c.Items, tt.want)
+			}
+		})
+	}
+}

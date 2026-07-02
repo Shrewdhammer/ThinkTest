@@ -19,6 +19,10 @@ func (c *Cart) ScanItem(sku string) {
 	c.Items[sku] += 1
 }
 
+func (c *Cart) ScanItems(cartString string) {
+
+}
+
 var products = []Product{{
 	SKU:          "A",
 	UnitPrice:    50,
