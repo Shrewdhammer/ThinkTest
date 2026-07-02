@@ -28,7 +28,6 @@ func ValidateCart(cart []string) (string, error) {
 	for _, r := range cartString {
 		letter := string(r)
 		if _, ok := validProducts[letter]; !ok {
-			fmt.Printf("invalid argument: %s\n", letter)
 			return "", errors.New("invalid cart")
 		}
 	}

@@ -1,3 +1,3 @@
-module checkout-kata-go
+module think-test
 
 go 1.26

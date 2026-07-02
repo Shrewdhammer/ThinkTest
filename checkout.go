@@ -1,5 +1,7 @@
 package main
 
+import "strings"
+
 type Checkout interface {
 	ScanItem(sku string)
 	GetTotalPrice() int
@@ -20,7 +22,9 @@ func (c *Cart) ScanItem(sku string) {
 }
 
 func (c *Cart) ScanItems(cartString string) {
-
+	for _, sku := range strings.Split(cartString, "") {
+		c.ScanItem(sku)
+	}
 }
 
 var products = []Product{{
