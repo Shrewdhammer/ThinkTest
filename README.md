@@ -38,3 +38,14 @@ type Checkout interface {
     GetTotalPrice() int
 }
 ```
+
+## Usage instructions
+
+Run the program as follows:
+
+`go run . <Cart>`
+
+Where `<Cart>` is a string of items in a cart:
+
+For Example
+`go run . ACCBDD`
