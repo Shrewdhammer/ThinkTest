@@ -14,5 +14,8 @@ func main() {
 		return
 	}
 
-	fmt.Println(cartString)
+	cart := Cart{Items: map[string]int{}}
+	cart.ScanItems(cartString)
+
+	fmt.Printf("Total price is: %d\n", cart.GetTotalPrice())
 }
