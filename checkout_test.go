@@ -96,3 +96,62 @@ func TestCart_ScanItems(t *testing.T) {
 		})
 	}
 }
+
+func TestCart_GetTotalPrice(t *testing.T) {
+	tests := []struct {
+		name  string
+		items map[string]int
+		want  int
+	}{
+		{
+			name:  "One item",
+			items: map[string]int{"A": 1},
+			want:  50,
+		},
+		{
+			name:  "Two similar items",
+			items: map[string]int{"D": 2},
+			want:  30,
+		},
+		{
+			name:  "Item offer",
+			items: map[string]int{"A": 3},
+			want:  130,
+		},
+		{
+			name:  "Two different offers",
+			items: map[string]int{"A": 3, "B": 2},
+			want:  175,
+		},
+		{
+			name:  "Offer plus extra different item",
+			items: map[string]int{"B": 2, "A": 1},
+			want:  95,
+		},
+		{
+			name:  "Double offer",
+			items: map[string]int{"B": 4},
+			want:  90,
+		},
+		{
+			name:  "Double offer plus one extra item",
+			items: map[string]int{"B": 5},
+			want:  120,
+		},
+		{
+			name:  "Double offer plus one extra item plus one different item",
+			items: map[string]int{"B": 5, "C": 1},
+			want:  140,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c := &Cart{
+				Items: tt.items,
+			}
+			if got := c.GetTotalPrice(); got != tt.want {
+				t.Errorf("GetTotalPrice() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

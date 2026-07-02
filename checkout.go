@@ -27,6 +27,10 @@ func (c *Cart) ScanItems(cartString string) {
 	}
 }
 
+func (c *Cart) GetTotalPrice() int {
+	return 0
+}
+
 var products = []Product{{
 	SKU:          "A",
 	UnitPrice:    50,
