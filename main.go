@@ -8,9 +8,11 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	_, err := ScanCart(args)
+	cart, err := ScanCart(args)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+
+	fmt.Println(cart)
 }
