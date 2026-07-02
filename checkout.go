@@ -16,6 +16,7 @@ type Cart struct {
 }
 
 func (c *Cart) ScanItem(sku string) {
+	c.Items[sku] += 1
 }
 
 var products = []Product{{
