@@ -22,6 +22,18 @@ func TestCart_ScanItem(t *testing.T) {
 		sku:   "B",
 		want:  map[string]int{"A": 1, "B": 1},
 	},
+		{
+			name:  "Scan A after A",
+			items: map[string]int{"A": 1},
+			sku:   "A",
+			want:  map[string]int{"A": 2},
+		},
+		{
+			name:  "Scan A after 2A and B",
+			items: map[string]int{"A": 2, "B": 1},
+			sku:   "A",
+			want:  map[string]int{"A": 3, "B": 1},
+		},
 	}
 
 	for _, tt := range tests {
