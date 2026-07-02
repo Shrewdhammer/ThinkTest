@@ -5,12 +5,13 @@ import (
 	"fmt"
 )
 
-var validProducts = map[string]struct{}{
-	"A": {},
-	"B": {},
-	"C": {},
-	"D": {},
-}
+var validProducts = func() map[string]struct{} {
+	m := make(map[string]struct{})
+	for _, p := range products {
+		m[p.SKU] = struct{}{}
+	}
+	return m
+}()
 
 func ValidateCart(cart []string) (string, error) {
 
